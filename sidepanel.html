@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 7.5v9l7-4.5-7-4.5Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>FocusFlow</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="statusPill" data-mode="idle">Ready</span>
+          <button class="icon-btn" id="settingsBtn" title="Dashboard &amp; settings" aria-label="Open dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="3.1" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V10a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="card timer-card" id="timerCard" data-mode="focus" data-running="false">
+        <div class="ring">
+          <svg viewBox="0 0 176 176" aria-hidden="true">
+            <circle class="ring-track" cx="88" cy="88" r="84" />
+            <circle class="ring-bar" id="ringProgress" cx="88" cy="88" r="84" />
+          </svg>
+          <div class="ring-center">
+            <div class="phase-label" id="phaseLabel">Ready to focus</div>
+            <div class="time" id="timeDisplay">25:00</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="startPauseBtn">Start focus</button>
+          <button class="icon-btn ctrl" id="resetBtn" title="Reset timer" aria-label="Reset timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 12a9 9 0 1 0 3.1-6.8" stroke-linecap="round" />
+              <path d="M3 4v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn ctrl" id="skipBtn" title="Skip phase" aria-label="Skip phase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 5v14l9-7-9-7Z" stroke-linejoin="round" />
+              <path d="M18 5v14" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="goal">
+          <div class="goal-row">
+            <span>Today <strong id="goalText">0m / 120m</strong></span>
+            <span id="streakText" class="streak">Start your streak</span>
+          </div>
+          <div class="goal-bar"><div id="goalFill"></div></div>
+        </div>
+      </section>
+
+      <section class="card map-card">
+        <div class="card-head">
+          <h2>Momentum</h2>
+          <button class="link-btn" id="openDashboardBtn">Full year →</button>
+        </div>
+        <div id="heatmap"></div>
+        <div class="map-foot">
+          <span id="mapWeeksLabel">Last 18 weeks</span>
+          <span class="legend">Less <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> More</span>
+        </div>
+      </section>
+
+      <section class="card mini-stats">
+        <div class="mini-stat">
+          <span class="mini-value" id="statSessions">0</span>
+          <span class="mini-label">Sessions today</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-value" id="statBest">0d</span>
+          <span class="mini-label">Best streak</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-value" id="statActive">0</span>
+          <span class="mini-label">Active days</span>
+        </div>
+      </section>
+
+      <section class="card sites-card">
+        <div class="card-head">
+          <h2>Blocked during focus</h2>
+          <button class="link-btn" id="manageSitesBtn">Manage</button>
+        </div>
+        <div class="chips" id="siteChips"></div>
+        <div class="sites-status">
+          <span class="dot" id="blockDot" data-active="false"></span>
+          <span id="blockState">Blocking when timer runs</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span class="shortcut"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd> start / pause</span>
+        <span class="local-note">Saved on this device</span>
+      </footer>
+    </main>
+
+    <script src="heatmap.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site paused — FocusFlow</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main class="blocked-wrap">
+      <section class="card blocked-card">
+        <span class="badge" id="badge"><span class="dot"></span><span id="badgeText">Focus mode</span></span>
+        <h1 class="blocked-title" id="blockedTitle">This one can wait.</h1>
+        <p class="blocked-sub" id="blockedSub">
+          Distracting sites are paused while your timer runs. Finish the session — future you says
+          thanks.
+        </p>
+
+        <div class="blocked-timer mono" id="blockedTimer">25:00</div>
+        <div class="blocked-progress"><div id="blockedFill"></div></div>
+        <div class="blocked-phase" id="blockedPhase">Focus session</div>
+
+        <div class="blocked-actions">
+          <button class="btn primary" id="primaryBtn">End focus &amp; unblock</button>
+          <button class="btn ghost" id="dashboardBtn">Open dashboard</button>
+        </div>
+
+        <p class="blocked-note" id="note">
+          Ending early still saves the minutes you’ve already focused.
+        </p>
+      </section>
+      <p class="blocked-brand">
+        <span class="brand-dot"></span> FocusFlow keeps your progress on this device
+      </p>
+    </main>
+
+    <script src="blocked.js"></script>
+  </body>
+</html>

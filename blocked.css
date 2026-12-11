@@ -1,0 +1,178 @@
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(760px 420px at 50% -10%, rgba(61, 220, 151, 0.18), transparent 65%),
+    radial-gradient(520px 320px at 88% 110%, rgba(76, 194, 255, 0.08), transparent 60%),
+    var(--bg);
+}
+
+.blocked-wrap {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.blocked-card {
+  width: 100%;
+  padding: 34px 36px 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.blocked-card::before {
+  content: "";
+  position: absolute;
+  inset: -60% -20% auto;
+  height: 320px;
+  background: radial-gradient(circle at 50% 60%, rgba(61, 220, 151, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 220, 151, 0.3);
+  background: rgba(61, 220, 151, 0.08);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ff-pulse 2.2s ease-out infinite;
+}
+
+.blocked-title {
+  margin-top: 18px;
+  font-size: clamp(30px, 6vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #ffffff 25%, #a8c9b8 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blocked-sub {
+  margin: 12px auto 0;
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.blocked-timer {
+  margin-top: 26px;
+  font-size: clamp(52px, 12vw, 68px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--text);
+  text-shadow: 0 0 34px rgba(61, 220, 151, 0.28);
+}
+
+.blocked-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  margin: 20px auto 10px;
+  max-width: 320px;
+}
+
+#blockedFill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1fbf7c, #4ade80);
+  transition: width 0.5s linear;
+}
+
+.blocked-phase {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.blocked-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.blocked-note {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  color: var(--muted-2);
+  line-height: 1.6;
+  min-height: 18px;
+}
+
+.blocked-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+body[data-mode="break"] .blocked-card::before {
+  background: radial-gradient(circle at 50% 60%, rgba(76, 194, 255, 0.16), transparent 65%);
+}
+
+body[data-mode="break"] .badge {
+  color: var(--break);
+  border-color: rgba(76, 194, 255, 0.3);
+  background: rgba(76, 194, 255, 0.08);
+}
+
+body[data-mode="ended"] .badge {
+  color: var(--muted);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-mode="ended"] .badge .dot {
+  animation: none;
+  background: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .blocked-card {
+    padding: 28px 20px 24px;
+  }
+}

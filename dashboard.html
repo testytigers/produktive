@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusFlow — Dashboard</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dash">
+      <header class="dash-header">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 7.5v9l7-4.5-7-4.5Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>FocusFlow</span>
+        </div>
+        <div class="header-right">
+          <span class="shortcut"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd> start / pause</span>
+          <button class="btn ghost header-btn" id="openPanelBtn">Open side panel</button>
+          <span class="pill" id="statusPill" data-mode="idle">Ready</span>
+        </div>
+      </header>
+
+      <main class="dash-main">
+        <section class="hero">
+          <span class="eyebrow">Your focus report</span>
+          <h1>Small sessions.<br />Big momentum.</h1>
+          <p>
+            Every minute you focus is saved locally and painted onto your map. Start a session from
+            the toolbar icon or with <strong>Alt+Shift+P</strong> — distracting sites take a break.
+          </p>
+        </section>
+
+        <section class="stat-grid">
+          <article class="card stat">
+            <span class="stat-label">Today</span>
+            <span class="stat-value" id="statToday">0m</span>
+            <span class="stat-sub" id="statTodaySub">of 2h goal</span>
+            <div class="mini-bar"><div id="statTodayBar"></div></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-label">Current streak</span>
+            <span class="stat-value accent" id="statStreak">0 days</span>
+            <span class="stat-sub" id="statStreakSub">Focus today to start it</span>
+          </article>
+          <article class="card stat">
+            <span class="stat-label">Best streak</span>
+            <span class="stat-value" id="statBest">0 days</span>
+            <span class="stat-sub">Longest run of active days</span>
+          </article>
+          <article class="card stat">
+            <span class="stat-label">Total focused</span>
+            <span class="stat-value" id="statTotal">0h</span>
+            <span class="stat-sub" id="statTotalSub">across 0 active days</span>
+          </article>
+        </section>
+
+        <section class="card map-card">
+          <div class="card-head">
+            <div>
+              <h2>Focus map</h2>
+              <p class="card-sub" id="mapSub">Last 12 months</p>
+            </div>
+            <span class="legend">
+              Less
+              <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+              More
+            </span>
+          </div>
+          <div class="map-scroll">
+            <div id="heatmap"></div>
+          </div>
+          <div class="map-foot">
+            <span id="mapSummary">—</span>
+            <span>Hover a square to see that day</span>
+          </div>
+        </section>
+
+        <section class="card settings-card" id="settings">
+          <div class="card-head">
+            <div>
+              <h2>Timer &amp; blocking</h2>
+              <p class="card-sub">Tune your Pomodoro and choose what gets paused.</p>
+            </div>
+          </div>
+
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="focusMinutes">Focus length</label>
+                <div class="input-suffix">
+                  <input class="input" id="focusMinutes" type="number" min="1" max="180" step="1" />
+                  <span>min</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="breakMinutes">Break length</label>
+                <div class="input-suffix">
+                  <input class="input" id="breakMinutes" type="number" min="1" max="60" step="1" />
+                  <span>min</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="dailyGoal">Daily goal</label>
+                <div class="input-suffix">
+                  <input class="input" id="dailyGoal" type="number" min="15" max="720" step="5" />
+                  <span>min</span>
+                </div>
+                <span class="hint">Drives your map colors and streak progress.</span>
+              </div>
+            </div>
+
+            <div class="toggles">
+              <label class="switch">
+                <input type="checkbox" id="blockDuringBreak" />
+                <span class="track"></span>
+                <span class="switch-text">
+                  <strong>Keep sites blocked during breaks</strong>
+                  <small>The block list stays active until the break ends.</small>
+                </span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="notifyOnComplete" />
+                <span class="track"></span>
+                <span class="switch-text">
+                  <strong>Desktop notifications</strong>
+                  <small>Get a nudge when a focus or break session ends.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="sites">Blocked sites</label>
+              <textarea class="input" id="sites" spellcheck="false" placeholder="linkedin.com&#10;youtube.com"></textarea>
+              <span class="hint">
+                One site per line (or comma-separated). Subdomains are included automatically.
+                Chrome will ask for access when you add a new site.
+              </span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="saveBtn">Save settings</button>
+              <span class="save-note" id="saveNote"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card danger-card">
+          <div>
+            <h2>Reset progress</h2>
+            <p class="card-sub">Delete every recorded day and start with a clean map. Settings are kept.</p>
+          </div>
+          <button class="btn danger" id="resetDataBtn">Erase all data</button>
+        </section>
+
+        <footer class="dash-footer">
+          FocusFlow saves everything in your browser with <code>chrome.storage</code>. No account, no
+          sync, no tracking — uninstalling the extension removes your data.
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="heatmap.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
